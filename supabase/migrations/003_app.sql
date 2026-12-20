@@ -266,7 +266,7 @@ create policy profile_self_update on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
 
 create or replace function public.protect_owner_flag()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   -- Signed-in users who are not owners cannot flip the flag. The service role and
   -- the SQL editor (no signed-in user) can, which is how the first owner is set.
@@ -329,7 +329,7 @@ create policy reports_member_read on public.reports for select to authenticated
 
 -- First folder of an object path as a client id, or null when it is not a uuid.
 create or replace function public.storage_client_id(path text)
-returns uuid language sql immutable as $$
+returns uuid language sql immutable set search_path = public as $$
   select case when split_part(path, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     then split_part(path, '/', 1)::uuid end;
 $$;
