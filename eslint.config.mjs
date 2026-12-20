@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // Plain apostrophes and quotes in copy are fine in React 19.
+      "react/no-unescaped-entities": "off",
+      // Logos and signed Supabase links are small or short-lived; next/image adds little here.
+      "@next/next/no-img-element": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

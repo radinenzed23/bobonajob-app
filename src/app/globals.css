@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
+/* BOBonajob brand, same tokens as the marketing site */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --bg: light-dark(#f6f5fb, #0b0a1c);
+  --card: light-dark(#ffffff, #141330);
+  --ink: light-dark(#070d1f, #eeedf8);
+  --mute: light-dark(#545a6b, #a7a5c4);
+  --rule: light-dark(#e6e5ef, #25233f);
+  --ind: light-dark(#2a1f7f, #9c93ff);
+  --indbg: light-dark(#2a1f7f, #1d1760);
+  --amb: #f9a00b;
+  --ambink: light-dark(#8a5300, #ffc35c);
+  --soft: light-dark(#efedf8, #1a1838);
+  --err: light-dark(#b42318, #ff8a80);
+  --ok: light-dark(#13795b, #6fe3b8);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-ind: var(--ind);
+  --color-indbg: var(--indbg);
+  --color-amb: var(--amb);
+  --color-ambink: var(--ambink);
+  --color-soft: var(--soft);
+  --color-err: var(--err);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* Shared building blocks (Tailwind v4 utilities, so they work with hover: and md: too) */
+@utility card {
+  @apply rounded-xl border border-rule bg-card;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none;
+}
+@utility btn-primary {
+  @apply btn bg-indbg text-white hover:opacity-90;
+}
+@utility btn-amber {
+  @apply btn bg-amb text-[#070d1f] hover:opacity-90;
+}
+@utility btn-ghost {
+  @apply btn border border-rule bg-card text-ink hover:bg-soft;
+}
+@utility btn-danger {
+  @apply btn border border-rule bg-card text-err hover:bg-soft;
+}
+@utility input {
+  @apply w-full rounded-lg border border-rule bg-card px-3 py-2 text-sm text-ink placeholder:text-mute focus:outline-2 focus:outline-ind;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-mute;
+}
+@utility th {
+  @apply px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-mute;
+}
+@utility td {
+  @apply border-t border-rule px-3 py-2.5 text-sm;
 }
