@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// Cache Components is left off on purpose: almost every screen in this app
+// reads the signed-in user and live data, so it is rendered per request.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +10,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }],
   },
 };
 
