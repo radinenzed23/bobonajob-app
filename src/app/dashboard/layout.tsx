@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { BarChart3, CheckSquare, Home, Kanban, Users, Wallet } from "lucide-react";
 import { requireOwner } from "@/lib/auth";
 import { SideNav, type NavItem } from "@/components/nav";
 import { SignOutButton } from "@/components/sign-out";
 
 const items: NavItem[] = [
-  { href: "/dashboard", label: "Today", icon: Home, exact: true },
-  { href: "/dashboard/pipeline", label: "Sales pipeline", icon: Kanban },
-  { href: "/dashboard/clients", label: "Clients", icon: Users },
-  { href: "/dashboard/approvals", label: "Approvals", icon: CheckSquare },
-  { href: "/dashboard/reports", label: "Reports", icon: BarChart3 },
-  { href: "/dashboard/money", label: "Money", icon: Wallet },
+  { href: "/dashboard", label: "Today", icon: "home", exact: true },
+  { href: "/dashboard/pipeline", label: "Sales pipeline", icon: "pipeline" },
+  { href: "/dashboard/clients", label: "Clients", icon: "users" },
+  { href: "/dashboard/approvals", label: "Approvals", icon: "approvals" },
+  { href: "/dashboard/reports", label: "Reports", icon: "reports" },
+  { href: "/dashboard/money", label: "Money", icon: "money" },
 ];
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {

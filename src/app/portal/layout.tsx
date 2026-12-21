@@ -1,14 +1,13 @@
-import { BarChart3, CheckSquare, Home, Settings, Users } from "lucide-react";
 import { requireMember } from "@/lib/auth";
 import { BottomNav, SideNav, type NavItem } from "@/components/nav";
 import { createClient } from "@/lib/supabase/server";
 
 const items: NavItem[] = [
-  { href: "/portal", label: "Home", icon: Home, exact: true },
-  { href: "/portal/leads", label: "Leads", icon: Users },
-  { href: "/portal/approvals", label: "Approve", icon: CheckSquare },
-  { href: "/portal/reports", label: "Reports", icon: BarChart3 },
-  { href: "/portal/account", label: "Account", icon: Settings },
+  { href: "/portal", label: "Home", icon: "home", exact: true },
+  { href: "/portal/leads", label: "Leads", icon: "users" },
+  { href: "/portal/approvals", label: "Approve", icon: "approvals" },
+  { href: "/portal/reports", label: "Reports", icon: "reports" },
+  { href: "/portal/account", label: "Account", icon: "settings" },
 ];
 
 export default async function PortalLayout({ children }: LayoutProps<"/portal">) {
