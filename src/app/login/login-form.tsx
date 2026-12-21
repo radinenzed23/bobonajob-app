@@ -11,7 +11,7 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(params.get("error") ? "Google sign-in didn't finish. Try again." : "");
+  const [error, setError] = useState(params.get("error") ? "Sign-in didn't finish. Try again." : "");
 
   const supabase = createClient();
 
@@ -19,7 +19,9 @@ export function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+    // The email carries a code and, with Supabase's default template, a link. Both work.
+    const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo } });
     setBusy(false);
     if (error) return setError(error.message);
     setStep("code");
@@ -47,7 +49,7 @@ export function LoginForm() {
     <div>
       <h1 className="text-xl font-semibold">Sign in to Bob</h1>
       <p className="mt-1 text-sm text-mute">
-        {step === "email" ? "We'll email you a 6-digit code. No password needed." : `We sent a code to ${email}.`}
+        {step === "email" ? "We'll email you a 6-digit code. No password needed." : `We emailed ${email}. Type the code, or tap the link in the email.`}
       </p>
 
       {step === "email" ? (
