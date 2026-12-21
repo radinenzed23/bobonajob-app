@@ -1,9 +1,20 @@
 // Every setting the app needs, in one place. Values come from Netlify environment variables.
+// Pasted values often carry spaces, quotes or backticks; strip them so a small slip doesn't take the site down.
+function clean(v: string | undefined) {
+  const t = (v ?? "").trim().replace(/^[`'"<\s]+|[`'">\s/]+$/g, "");
+  return t || undefined;
+}
+function url(v: string | undefined) {
+  const t = clean(v);
+  return t && /^https?:\/\/[^\s]+$/.test(t) ? t : undefined;
+}
+
 export const env = {
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://utnssdpbswuouhkkupoh.supabase.co",
+  supabaseUrl: url(process.env.NEXT_PUBLIC_SUPABASE_URL) ?? "https://utnssdpbswuouhkkupoh.supabase.co",
   // The publishable key is safe in the browser: access rules in the database decide what it can see.
-  supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? process.env.URL ?? "http://localhost:3000",
+  supabasePublishableKey:
+    clean(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ?? "sb_publishable_PJBr3pdyG6ET4acKBjbhdg_oaEXp0V9",
+  siteUrl: url(process.env.NEXT_PUBLIC_SITE_URL) ?? url(process.env.URL) ?? "http://localhost:3000",
 };
 
 export function serverEnv() {
